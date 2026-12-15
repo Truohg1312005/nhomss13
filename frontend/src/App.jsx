@@ -1,27 +1,29 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
-import { Result } from "antd";
+import { Result, Spin } from "antd";
 import { useAuth } from "./auth.jsx";
 import { MENU } from "./menu.jsx";
 import MainLayout from "./components/MainLayout.jsx";
 import Login from "./pages/Login.jsx";
 import Home from "./pages/Home.jsx";
-import ChangePassword from "./pages/ChangePassword.jsx";
+const ChangePassword = lazy(() => import("./pages/ChangePassword.jsx"));
 import Placeholder from "./pages/Placeholder.jsx";
-import Catalog from "./pages/Catalog.jsx";
-import Employees from "./pages/Employees.jsx";
-import Accounts from "./pages/Accounts.jsx";
-import LeaveTypes from "./pages/LeaveTypes.jsx";
-import Holidays from "./pages/Holidays.jsx";
-import Profile from "./pages/Profile.jsx";
-import CreateLeave from "./pages/CreateLeave.jsx";
-import MyRequests from "./pages/MyRequests.jsx";
-import Pending from "./pages/Pending.jsx";
-import ApprovalConfig from "./pages/ApprovalConfig.jsx";
-import Notifications from "./pages/Notifications.jsx";
-import RequestDetail from "./pages/RequestDetail.jsx";
-import Attendance from "./pages/Attendance.jsx";
-import UnitCalendar from "./pages/UnitCalendar.jsx";
-import Reports from "./pages/Reports.jsx";
+const Catalog = lazy(() => import("./pages/Catalog.jsx"));
+const Employees = lazy(() => import("./pages/Employees.jsx"));
+const Accounts = lazy(() => import("./pages/Accounts.jsx"));
+const LeaveTypes = lazy(() => import("./pages/LeaveTypes.jsx"));
+const Holidays = lazy(() => import("./pages/Holidays.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const CreateLeave = lazy(() => import("./pages/CreateLeave.jsx"));
+const MyRequests = lazy(() => import("./pages/MyRequests.jsx"));
+const Pending = lazy(() => import("./pages/Pending.jsx"));
+const ApprovalConfig = lazy(() => import("./pages/ApprovalConfig.jsx"));
+const Notifications = lazy(() => import("./pages/Notifications.jsx"));
+const RequestDetail = lazy(() => import("./pages/RequestDetail.jsx"));
+const Attendance = lazy(() => import("./pages/Attendance.jsx"));
+const UnitCalendar = lazy(() => import("./pages/UnitCalendar.jsx"));
+const Reports = lazy(() => import("./pages/Reports.jsx"));
+const AllRequests = lazy(() => import("./pages/AllRequests.jsx"));
 
 // Màn hình đã làm xong; đường dẫn nào chưa có ở đây sẽ hiện trang "đang xây dựng"
 const PAGES = {
@@ -39,6 +41,7 @@ const PAGES = {
   "/cham-cong": Attendance,
   "/lich-nghi": UnitCalendar,
   "/bao-cao": Reports,
+  "/tat-ca-don": AllRequests,
 };
 
 // Chưa đăng nhập thì về /login; đang dùng mật khẩu tạm thì buộc sang màn hình đổi mật khẩu
@@ -66,6 +69,7 @@ const PLACEHOLDERS = MENU.filter((m) => m.path !== "/" && m.path !== "/doi-mat-k
 
 export default function App() {
   return (
+    <Suspense fallback={<div style={{ textAlign: "center", padding: 80 }}><Spin size="large" /></div>}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route element={<RequireAuth />}>
@@ -88,5 +92,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   );
 }

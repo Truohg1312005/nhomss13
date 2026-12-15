@@ -70,3 +70,10 @@ a.danger-link { color: var(--danger); }
   .page-title { font-size: 16px; }
   .ant-layout-header { padding: 0 12px !important; }
 }
+
+/* Biểu đồ cột 6 tháng ở trang chủ */
+.trend { display: flex; align-items: flex-end; gap: 14px; height: 180px; padding-top: 8px; }
+.trend-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.trend-bar { width: 100%; max-width: 56px; border-radius: 6px 6px 0 0; min-height: 4px; }
+.trend-val { font-size: 12px; font-weight: 600; color: var(--heading); min-height: 16px; }
+.trend-lbl { font-size: 12px; color: var(--muted); }

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Alert, Button, Card, DatePicker, Form, Input, Modal, Select, Space, Table, Tag, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
-import { api, errorMessage } from "../api.js";
+import { DownloadOutlined } from "@ant-design/icons";
+import { api, downloadFile, errorMessage } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import { EMP_STATUS, EMP_STATUS_OPTIONS, GENDER_OPTIONS } from "../labels.js";
 
@@ -106,7 +107,14 @@ export default function Employees() {
   ];
 
   return (
-    <Card title="Danh sách nhân viên" extra={isAdmin && <Button type="primary" onClick={() => openForm()}>+ Thêm hồ sơ</Button>}>
+    <Card title="Danh sách nhân viên" extra={
+      <Space>
+        <Button icon={<DownloadOutlined />} onClick={async () => {
+          const err = await downloadFile("/api/employees/export", { ...filter }, "DanhSachNhanVien.xlsx");
+          if (err) message.error(err);
+        }}>Xuất Excel</Button>
+        {isAdmin && <Button type="primary" onClick={() => openForm()}>+ Thêm hồ sơ</Button>}
+      </Space>}>
       <Space wrap className="filter-bar" style={{ marginBottom: 16 }}>
         <Input.Search placeholder="Tìm theo tên hoặc mã nhân viên" allowClear maxLength={100} style={{ width: 280 }}
           onSearch={(v) => setF({ search: v })} />

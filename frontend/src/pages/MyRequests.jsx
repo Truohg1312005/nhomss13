@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, Popconfirm, Select, Space, Table, Tag, message } from "antd";
 import { useNavigate } from "react-router-dom";
-import { api, errorMessage } from "../api.js";
+import { DownloadOutlined } from "@ant-design/icons";
+import { api, downloadFile, errorMessage } from "../api.js";
 import { REQ_STATUS, REQ_STATUS_OPTIONS, formatRange } from "../labels.js";
 
 export default function MyRequests() {
@@ -64,7 +65,14 @@ export default function MyRequests() {
   const setF = (patch) => { setPage(1); setFilter((f) => ({ ...f, ...patch })); };
 
   return (
-    <Card title="Đơn của tôi" extra={<Button type="primary" onClick={() => navigate("/tao-don")}>+ Tạo đơn nghỉ</Button>}>
+    <Card title="Đơn của tôi" extra={
+      <Space>
+        <Button icon={<DownloadOutlined />} onClick={async () => {
+          const err = await downloadFile("/api/leave-requests/export", { scope: "mine", ...filter }, "DonCuaToi.xlsx");
+          if (err) message.error(err);
+        }}>Xuất Excel</Button>
+        <Button type="primary" onClick={() => navigate("/tao-don")}>+ Tạo đơn nghỉ</Button>
+      </Space>}>
       <Space wrap className="filter-bar" style={{ marginBottom: 16 }}>
         <Select allowClear placeholder="Trạng thái" style={{ width: 180 }} options={REQ_STATUS_OPTIONS} onChange={(v) => setF({ status: v })} />
         <Select allowClear placeholder="Loại nghỉ" style={{ width: 180 }}
