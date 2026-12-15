@@ -1,6 +1,7 @@
 import { Avatar, Button, Dropdown, Layout, Menu, Space, Tag, Typography } from "antd";
 import { BulbOutlined, LockOutlined, LogoutOutlined, MoonOutlined, UserOutlined } from "@ant-design/icons";
 import { useEffect } from "react";
+import { attachRipple } from "../ripple.js";
 import { useThemeMode } from "../themeMode.jsx";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
@@ -12,7 +13,7 @@ const { Header, Sider, Content } = Layout;
 const GROUPS = [
   { title: "Cá nhân", paths: ["/", "/tao-don", "/don-cua-toi", "/ho-so-ca-nhan", "/lich-nghi", "/thong-bao"] },
   { title: "Phê duyệt và báo cáo", paths: ["/don-cho-duyet", "/bao-cao", "/nhan-vien"] },
-  { title: "Quản trị hệ thống", paths: ["/tai-khoan", "/phong-ban", "/loai-nghi", "/ngay-le", "/cau-hinh-duyet", "/cham-cong"] },
+  { title: "Quản trị hệ thống", paths: ["/tai-khoan", "/phong-ban", "/loai-nghi", "/ngay-le", "/cau-hinh-duyet", "/cham-cong", "/nhat-ky"] },
 ];
 
 export default function MainLayout() {
@@ -33,6 +34,8 @@ export default function MainLayout() {
 
   const current = MENU.find((m) => m.path === location.pathname);
   const pageTitle = current?.label ?? (location.pathname.startsWith("/don/") ? "Chi tiết đơn nghỉ" : "");
+
+  useEffect(() => attachRipple(), []);
 
   useEffect(() => {
     document.title = pageTitle ? `${pageTitle} - HRLMS` : "HRLMS - Quản lý nhân sự và nghỉ phép";
@@ -91,7 +94,10 @@ export default function MainLayout() {
           </Space>
         </Header>
         <Content className="app-content">
-          <Outlet />
+          <div key={location.pathname} className="route-bar" />
+          <div key={location.pathname + "-page"} className="page-enter">
+            <Outlet />
+          </div>
         </Content>
       </Layout>
     </Layout>

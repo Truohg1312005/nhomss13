@@ -2,7 +2,7 @@ import {
   HomeOutlined, FormOutlined, FileTextOutlined, UserOutlined, CalendarOutlined,
   BellOutlined, LockOutlined, CheckSquareOutlined, BarChartOutlined, TeamOutlined,
   IdcardOutlined, ApartmentOutlined, ProfileOutlined, GiftOutlined, SettingOutlined,
-  ClockCircleOutlined, UnorderedListOutlined,
+  ClockCircleOutlined, UnorderedListOutlined, HistoryOutlined,
 } from "@ant-design/icons";
 
 const ALL = ["EMPLOYEE", "MANAGER", "ADMIN"];
@@ -27,6 +27,7 @@ export const MENU = [
   { path: "/loai-nghi", label: "Loại nghỉ, số phép", icon: <ProfileOutlined />, roles: ADM },
   { path: "/ngay-le", label: "Ngày lễ, lịch làm việc", icon: <GiftOutlined />, roles: ADM },
   { path: "/cau-hinh-duyet", label: "Cấu hình phê duyệt", icon: <SettingOutlined />, roles: ADM },
+  { path: "/nhat-ky", label: "Nhật ký hoạt động", icon: <HistoryOutlined />, roles: ADM },
   { path: "/cham-cong", label: "Chấm công", icon: <ClockCircleOutlined />, roles: ADM },
 ];
 

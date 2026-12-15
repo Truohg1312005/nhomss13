@@ -24,6 +24,7 @@ const Attendance = lazy(() => import("./pages/Attendance.jsx"));
 const UnitCalendar = lazy(() => import("./pages/UnitCalendar.jsx"));
 const Reports = lazy(() => import("./pages/Reports.jsx"));
 const AllRequests = lazy(() => import("./pages/AllRequests.jsx"));
+const AuditLog = lazy(() => import("./pages/AuditLog.jsx"));
 
 // Màn hình đã làm xong; đường dẫn nào chưa có ở đây sẽ hiện trang "đang xây dựng"
 const PAGES = {
@@ -42,6 +43,7 @@ const PAGES = {
   "/lich-nghi": UnitCalendar,
   "/bao-cao": Reports,
   "/tat-ca-don": AllRequests,
+  "/nhat-ky": AuditLog,
 };
 
 // Chưa đăng nhập thì về /login; đang dùng mật khẩu tạm thì buộc sang màn hình đổi mật khẩu
