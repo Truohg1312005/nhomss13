@@ -1,0 +1,72 @@
+/* Biến màu cho chế độ sáng / tối */
+:root {
+  --bg-page: #f3f5f9; --bg-card: #ffffff; --bg-soft: #eef2f8; --bg-soft-2: #fafafa;
+  --line: #e6ebf3; --line-soft: #eef1f6; --heading: #0b2a4a; --muted: #64748b;
+  --unread: #e6f4ff; --holiday: #fff7e6; --danger: #ff4d4f;
+}
+[data-theme="dark"] {
+  --bg-page: #0b1220; --bg-card: #141d31; --bg-soft: #1b2740; --bg-soft-2: #18233b;
+  --line: #26334d; --line-soft: #202c45; --heading: #e5edf9; --muted: #94a3b8;
+  --unread: #16294a; --holiday: #3a2c10; --danger: #ff7875;
+}
+body { background: var(--bg-page); }
+.ant-card { border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.ant-card-head { border-bottom: 1px solid var(--line-soft) !important; }
+.ant-card-head-title { font-weight: 600; color: var(--heading); }
+.ant-table-thead > tr > th { font-weight: 600 !important; white-space: nowrap; }
+.ant-table-wrapper .ant-table-tbody > tr > td { border-bottom-color: var(--line-soft); }
+.ant-tag { border-radius: 6px; font-weight: 500; }
+.ant-statistic-title { color: var(--muted); }
+.ant-statistic-content { color: var(--heading); font-weight: 600; }
+a.danger-link { color: var(--danger); }
+
+/* Khung trang */
+.app-sider-logo { display: flex; align-items: center; gap: 10px; padding: 18px 20px 14px; color: #fff; }
+.app-sider-logo .mark { width: 34px; height: 34px; border-radius: 9px; background: #1456a0; display: grid; place-items: center; font-weight: 700; letter-spacing: .5px; }
+.app-sider-logo .name { font-weight: 700; font-size: 17px; line-height: 1.1; }
+.app-sider-logo .sub { font-size: 11px; opacity: .6; font-weight: 400; }
+.page-title { font-size: 18px; font-weight: 600; color: var(--heading); }
+.app-content { margin: 24px; }
+.user-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+
+/* Bộ lọc gọn: một khung, các ô lọc nằm cùng hàng, xuống dòng khi hẹp */
+.filter-bar { width: 100%; padding: 12px 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; }
+.filter-bar .ant-select, .filter-bar .ant-input-affix-wrapper, .filter-bar .ant-picker { min-width: 170px; }
+
+/* Biểu đồ thanh, lịch, thông báo */
+.bar-track { height: 10px; background: var(--bg-soft); border-radius: 6px; }
+.cal-head { text-align: center; font-weight: 600; padding: 6px; background: var(--bg-soft-2); }
+.cal-cell { min-height: 90px; border: 1px solid var(--line-soft); padding: 6px; background: var(--bg-card); }
+.cal-cell.holiday { background: var(--holiday); }
+.unread-item { background: var(--unread); }
+.remain-after { font-size: 22px; font-weight: 600; color: var(--heading); }
+.remain-after.over { color: #c9372c; }
+
+/* Đăng nhập */
+.login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.login-hero { background: linear-gradient(155deg, #0b2a4a 0%, #14407a 60%, #1456a0 100%); color: #fff; padding: 64px; display: flex; flex-direction: column; justify-content: space-between; }
+.login-hero h1 { color: #fff; font-size: 34px; line-height: 1.25; margin: 0 0 16px; }
+.login-hero p { color: rgba(255,255,255,.78); font-size: 16px; max-width: 460px; }
+.login-hero ul { list-style: none; padding: 0; margin: 28px 0 0; color: rgba(255,255,255,.88); }
+.login-hero li { margin: 10px 0; padding-left: 26px; position: relative; }
+.login-hero li::before { content: "✓"; position: absolute; left: 0; color: #7fd1a6; font-weight: 700; }
+.login-form-side { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg-card); }
+.login-theme { position: fixed; top: 14px; right: 14px; z-index: 5; }
+
+/* Điện thoại và máy tính bảng */
+.ant-table-wrapper .ant-table-content { overflow-x: auto; }
+@media (max-width: 900px) { .login-wrap { grid-template-columns: 1fr; } .login-hero { display: none; } }
+@media (max-width: 768px) {
+  .app-content { margin: 12px; }
+  .ant-table-wrapper table { min-width: 620px; }
+  .ant-card-body { padding: 16px !important; }
+  .filter-bar > .ant-space-item { width: 100%; }
+  .filter-bar .ant-select, .filter-bar .ant-input-affix-wrapper, .filter-bar .ant-picker,
+  .filter-bar .ant-input, .filter-bar .ant-btn { width: 100% !important; }
+  .ant-picker-panels { flex-direction: column; }
+}
+@media (max-width: 576px) {
+  .user-text { display: none; }
+  .page-title { font-size: 16px; }
+  .ant-layout-header { padding: 0 12px !important; }
+}
