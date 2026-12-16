@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Button, Card, DatePicker, Form, Input, Modal, Select, Space, Table, TimePicker, message } from "antd";
+import { Alert, Button, Card, DatePicker, Form, Input, Modal, Select, Space, Table, TimePicker, Upload, message } from "antd";
+import { DownloadOutlined, UploadOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-import { api, errorMessage } from "../api.js";
+import { api, downloadFile, errorMessage } from "../api.js";
 
 const T = (v) => (v ? dayjs(`2000-01-01T${v}`) : null);
 
@@ -17,6 +18,29 @@ export default function Attendance() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [form] = Form.useForm();
+  const [imp, setImp] = useState(null); // { fileName, data, result }
+  const [impBusy, setImpBusy] = useState(false);
+
+  const pickFile = (file) => {
+    const rd = new FileReader();
+    rd.onload = async () => {
+      const data = String(rd.result).split(",")[1];
+      setImpBusy(true);
+      try {
+        const { data: result } = await api.post("/api/attendance/import", { fileName: file.name, data, dryRun: true });
+        setImp({ fileName: file.name, data, result });
+      } catch (e) { message.error(errorMessage(e)); } finally { setImpBusy(false); }
+    };
+    rd.readAsDataURL(file);
+    return false;
+  };
+  const doImport = async () => {
+    setImpBusy(true);
+    try {
+      const { data } = await api.post("/api/attendance/import", { fileName: imp.fileName, data: imp.data, dryRun: false });
+      message.success(data.message); setImp(null); load();
+    } catch (e) { message.error(errorMessage(e)); } finally { setImpBusy(false); }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -79,7 +103,9 @@ export default function Attendance() {
   ];
 
   return (
-    <Card title="Chấm công" extra={<Button type="primary" onClick={() => open()}>+ Thêm bản ghi</Button>}>
+    <Card title="Chấm công" extra={<Space wrap>
+      <Button icon={<UploadOutlined />} onClick={() => setImp({})}>Nhập từ Excel</Button>
+      <Button type="primary" onClick={() => open()}>+ Thêm bản ghi</Button></Space>}>
       <Space wrap className="filter-bar" style={{ marginBottom: 16 }}>
         <Select allowClear placeholder="Phòng ban" style={{ width: 180 }}
           options={departments.map((d) => ({ value: d.id, label: d.name }))} onChange={(v) => setF({ departmentId: v })} />
@@ -92,6 +118,25 @@ export default function Attendance() {
       <Table rowKey="id" loading={loading} dataSource={data.items} columns={columns}
         locale={{ emptyText: "Chưa có dữ liệu chấm công" }}
         pagination={{ current: page, pageSize: 10, total: data.total, showSizeChanger: false, hideOnSinglePage: true, onChange: setPage }} />
+
+      <Modal title="Nhập chấm công từ máy chấm công" open={!!imp} onCancel={() => setImp(null)} destroyOnClose
+        okText="Nhập dữ liệu" cancelText="Đóng" onOk={doImport} okButtonProps={{ disabled: !imp?.result?.valid, loading: impBusy }}>
+        <Alert type="info" showIcon style={{ marginBottom: 12 }}
+          message="Tệp .xlsx hoặc .csv gồm các cột: Mã NV, Ngày, Giờ vào, Giờ ra. Nếu máy xuất mỗi lần quẹt một dòng, dùng một cột Giờ, hệ thống lấy lần quẹt đầu và cuối trong ngày. Dữ liệu từ máy sẽ ghi đè bản ghi cùng ngày." />
+        <Space style={{ marginBottom: 12 }}>
+          <Upload accept=".xlsx,.csv" showUploadList={false} beforeUpload={pickFile}><Button icon={<UploadOutlined />} loading={impBusy}>Chọn tệp</Button></Upload>
+          <Button icon={<DownloadOutlined />} onClick={async () => { const err = await downloadFile("/api/attendance/import-template", {}, "MauNhapChamCong.xlsx"); if (err) message.error(err); }}>Tải tệp mẫu</Button>
+        </Space>
+        {imp?.result && (
+          <>
+            <div style={{ marginBottom: 8 }}>Tệp <b>{imp.fileName}</b>: {imp.result.rows} dòng, <b>{imp.result.valid}</b> ngày công hợp lệ, <b style={{ color: imp.result.errorCount ? "#cf1322" : undefined }}>{imp.result.errorCount}</b> dòng lỗi (sẽ bị bỏ qua).</div>
+            {imp.result.errors.length > 0 && (
+              <Table size="small" rowKey={(r) => r.row + r.message} dataSource={imp.result.errors} pagination={false} scroll={{ y: 180 }}
+                columns={[{ title: "Dòng", dataIndex: "row", width: 70 }, { title: "Lỗi", dataIndex: "message" }]} />
+            )}
+          </>
+        )}
+      </Modal>
 
       <Modal title={editing?.id ? "Sửa giờ công" : "Thêm bản ghi chấm công"} open={!!editing} onCancel={() => setEditing(null)}
         onOk={save} okText="Lưu" cancelText="Hủy" confirmLoading={saving} destroyOnClose>

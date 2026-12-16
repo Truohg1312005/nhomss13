@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Avatar, Button, Card, Col, Empty, Row, Skeleton, Space, Statistic, Table, Tag, Typography } from "antd";
-import { BellOutlined, CheckSquareOutlined, FormOutlined, GiftOutlined, TeamOutlined, UserSwitchOutlined } from "@ant-design/icons";
+import { BellOutlined, CheckSquareOutlined, ClockCircleOutlined, FormOutlined, GiftOutlined, TeamOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 import { api, errorMessage } from "../api.js";
@@ -81,6 +81,7 @@ export default function Home() {
         <div style={{ marginTop: 16 }}>
           <Space wrap>
             <Button type="primary" icon={<FormOutlined />} onClick={() => navigate("/tao-don")}>Tạo đơn nghỉ</Button>
+            <Button icon={<ClockCircleOutlined />} onClick={() => navigate("/cham-cong-cua-toi")}>Chấm công</Button>
             {canApprove && <Button icon={<CheckSquareOutlined />} onClick={() => navigate("/don-cho-duyet")}>Đơn chờ duyệt</Button>}
           </Space>
         </div>

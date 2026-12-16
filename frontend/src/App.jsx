@@ -29,6 +29,8 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword.jsx"));
 const Security = lazy(() => import("./pages/Security.jsx"));
 const Overtime = lazy(() => import("./pages/Overtime.jsx"));
 const OvertimeApprove = lazy(() => import("./pages/OvertimeApprove.jsx"));
+const MyAttendance = lazy(() => import("./pages/MyAttendance.jsx"));
+const AttendanceSummary = lazy(() => import("./pages/AttendanceSummary.jsx"));
 const AuditLog = lazy(() => import("./pages/AuditLog.jsx"));
 
 // Màn hình đã làm xong; đường dẫn nào chưa có ở đây sẽ hiện trang "đang xây dựng"
@@ -50,6 +52,8 @@ const PAGES = {
   "/tat-ca-don": AllRequests,
   "/nhat-ky": AuditLog,
   "/bao-mat": Security,
+  "/cham-cong-cua-toi": MyAttendance,
+  "/tong-hop-cong": AttendanceSummary,
   "/lam-them": Overtime,
   "/duyet-lam-them": OvertimeApprove,
 };

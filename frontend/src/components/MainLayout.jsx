@@ -11,8 +11,8 @@ const { Header, Sider, Content } = Layout;
 
 // Nhóm menu theo chức năng để dễ tìm
 const GROUPS = [
-  { title: "Cá nhân", paths: ["/", "/tao-don", "/don-cua-toi", "/ho-so-ca-nhan", "/lam-them", "/lich-nghi", "/thong-bao", "/bao-mat"] },
-  { title: "Phê duyệt và báo cáo", paths: ["/don-cho-duyet", "/duyet-lam-them", "/bao-cao", "/nhan-vien"] },
+  { title: "Cá nhân", paths: ["/", "/tao-don", "/don-cua-toi", "/cham-cong-cua-toi", "/ho-so-ca-nhan", "/lam-them", "/lich-nghi", "/thong-bao", "/bao-mat"] },
+  { title: "Phê duyệt và báo cáo", paths: ["/don-cho-duyet", "/duyet-lam-them", "/tong-hop-cong", "/bao-cao", "/nhan-vien"] },
   { title: "Quản trị hệ thống", paths: ["/tai-khoan", "/phong-ban", "/loai-nghi", "/ngay-le", "/cau-hinh-duyet", "/cham-cong", "/nhat-ky"] },
 ];
 

@@ -2,7 +2,7 @@ import {
   HomeOutlined, FormOutlined, FileTextOutlined, UserOutlined, CalendarOutlined,
   BellOutlined, LockOutlined, CheckSquareOutlined, BarChartOutlined, TeamOutlined,
   IdcardOutlined, ApartmentOutlined, ProfileOutlined, GiftOutlined, SettingOutlined,
-  ClockCircleOutlined, UnorderedListOutlined, HistoryOutlined, SafetyOutlined, FieldTimeOutlined,
+  ClockCircleOutlined, UnorderedListOutlined, HistoryOutlined, SafetyOutlined, FieldTimeOutlined, ScheduleOutlined, TableOutlined,
 } from "@ant-design/icons";
 
 const ALL = ["EMPLOYEE", "MANAGER", "ADMIN"];
@@ -18,9 +18,11 @@ export const MENU = [
   { path: "/lich-nghi", label: "Lịch nghỉ đơn vị", icon: <CalendarOutlined />, roles: ALL },
   { path: "/thong-bao", label: "Thông báo", icon: <BellOutlined />, roles: ALL },
   { path: "/doi-mat-khau", label: "Đổi mật khẩu", icon: <LockOutlined />, roles: ALL },
+  { path: "/cham-cong-cua-toi", label: "Chấm công của tôi", icon: <ScheduleOutlined />, roles: ALL },
   { path: "/lam-them", label: "Làm thêm giờ, nghỉ bù", icon: <FieldTimeOutlined />, roles: ALL },
   { path: "/bao-mat", label: "Bảo mật tài khoản", icon: <SafetyOutlined />, roles: ALL },
   { path: "/don-cho-duyet", label: "Đơn chờ duyệt", icon: <CheckSquareOutlined />, roles: MGR },
+  { path: "/tong-hop-cong", label: "Tổng hợp công tháng", icon: <TableOutlined />, roles: MGR },
   { path: "/duyet-lam-them", label: "Duyệt làm thêm giờ", icon: <CheckSquareOutlined />, roles: MGR },
   { path: "/tat-ca-don", label: "Tất cả đơn nghỉ", icon: <UnorderedListOutlined />, roles: MGR },
   { path: "/bao-cao", label: "Báo cáo", icon: <BarChartOutlined />, roles: MGR },
@@ -31,7 +33,7 @@ export const MENU = [
   { path: "/ngay-le", label: "Ngày lễ, lịch làm việc", icon: <GiftOutlined />, roles: ADM },
   { path: "/cau-hinh-duyet", label: "Cấu hình phê duyệt", icon: <SettingOutlined />, roles: ADM },
   { path: "/nhat-ky", label: "Nhật ký hoạt động", icon: <HistoryOutlined />, roles: ADM },
-  { path: "/cham-cong", label: "Chấm công", icon: <ClockCircleOutlined />, roles: ADM },
+  { path: "/cham-cong", label: "Quản lý chấm công", icon: <ClockCircleOutlined />, roles: ADM },
 ];
 
 export const ROLE_LABEL = { EMPLOYEE: "Nhân viên", MANAGER: "Quản lý", ADMIN: "Quản trị" };

@@ -139,3 +139,5 @@ a:active { opacity: .6; }
   .page-enter, .page-enter *, .route-bar, .bar-track > div, .trend-bar, .ant-menu-item-selected .anticon { animation: none !important; }
   .ant-card, .ant-btn, .ant-menu-item { transition: none !important; }
 }
+
+.row-off td { opacity: 0.55; }

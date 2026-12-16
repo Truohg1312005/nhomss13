@@ -47,3 +47,9 @@ Muốn xóa sạch dữ liệu để nạp lại: xóa các bảng trong databas
 - **Xác thực hai lớp** (`/bao-mat`): TOTP (Google/Microsoft Authenticator), có 8 mã dự phòng; Quản trị có thể tắt 2FA của người khác ở mục Tài khoản.
 - **Giới hạn số lần gọi**: đăng nhập, mã 2FA, quên mật khẩu (lưu trong database).
 - **Làm thêm giờ, nghỉ bù**: nhân viên đăng ký (4–12 giờ), quản lý trực tiếp/quản trị duyệt; mỗi 4 giờ = 0,5 ngày cộng vào loại nghỉ "Nghỉ bù".
+
+## Đợt 16: Chấm công
+
+- **Chấm công của tôi** (`/cham-cong-cua-toi`): nhân viên bấm Vào ca / Ra ca, giờ do máy chủ ghi.
+- **Tổng hợp công tháng** (`/tong-hop-cong`, Quản lý và Quản trị): công thực tế, nghỉ phép, vắng, đi muộn, về sớm, thiếu giờ ra; xác nhận hoặc sửa ngày bất thường; xuất Excel; Quản trị chốt hoặc mở khóa tháng.
+- **Nhập từ Excel/CSV** (Quản lý chấm công, Quản trị): cột Mã NV, Ngày, Giờ vào, Giờ ra (hoặc một cột Giờ), có xem trước lỗi trước khi nhập.
