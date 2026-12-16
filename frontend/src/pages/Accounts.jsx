@@ -74,12 +74,13 @@ export default function Accounts() {
     { title: "Họ tên", dataIndex: "fullName" },
     { title: "Tên đăng nhập", dataIndex: "username" },
     { title: "Vai trò", dataIndex: "role", render: (r) => ROLE_OPTIONS.find((o) => o.value === r)?.label ?? r },
+    { title: "2FA", dataIndex: "twoFactor", width: 80, render: (v) => (v ? <Tag color="green">Đã bật</Tag> : <Tag>Chưa</Tag>) },
     {
       title: "Trạng thái", dataIndex: "status", width: 120,
       render: (s) => <Tag color={ACC_STATUS[s]?.color}>{ACC_STATUS[s]?.text ?? s}</Tag>,
     },
     {
-      title: "", width: 260,
+      title: "", width: 340,
       render: (_, row) => (
         <Space>
           <a onClick={() => { setError(""); setEditing(row); }}>Sửa</a>
@@ -95,6 +96,11 @@ export default function Accounts() {
           <Popconfirm title="Cấp mật khẩu tạm mới cho tài khoản này?" okText="Cấp" cancelText="Hủy" onConfirm={() => act(row, "reset-password")}>
             <a>Cấp MK tạm</a>
           </Popconfirm>
+          {row.twoFactor && (
+            <Popconfirm title="Tắt xác thực 2 lớp của tài khoản này?" okText="Tắt 2FA" cancelText="Hủy" onConfirm={() => act(row, "reset-2fa")}>
+              <a>Tắt 2FA</a>
+            </Popconfirm>
+          )}
         </Space>
       ),
     },

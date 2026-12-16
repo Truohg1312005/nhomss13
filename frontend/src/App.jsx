@@ -24,6 +24,11 @@ const Attendance = lazy(() => import("./pages/Attendance.jsx"));
 const UnitCalendar = lazy(() => import("./pages/UnitCalendar.jsx"));
 const Reports = lazy(() => import("./pages/Reports.jsx"));
 const AllRequests = lazy(() => import("./pages/AllRequests.jsx"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword.jsx"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword.jsx"));
+const Security = lazy(() => import("./pages/Security.jsx"));
+const Overtime = lazy(() => import("./pages/Overtime.jsx"));
+const OvertimeApprove = lazy(() => import("./pages/OvertimeApprove.jsx"));
 const AuditLog = lazy(() => import("./pages/AuditLog.jsx"));
 
 // Màn hình đã làm xong; đường dẫn nào chưa có ở đây sẽ hiện trang "đang xây dựng"
@@ -44,6 +49,9 @@ const PAGES = {
   "/bao-cao": Reports,
   "/tat-ca-don": AllRequests,
   "/nhat-ky": AuditLog,
+  "/bao-mat": Security,
+  "/lam-them": Overtime,
+  "/duyet-lam-them": OvertimeApprove,
 };
 
 // Chưa đăng nhập thì về /login; đang dùng mật khẩu tạm thì buộc sang màn hình đổi mật khẩu
@@ -74,6 +82,8 @@ export default function App() {
     <Suspense fallback={<div style={{ textAlign: "center", padding: 80 }}><Spin size="large" /></div>}>
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/quen-mat-khau" element={<ForgotPassword />} />
+      <Route path="/dat-lai-mat-khau" element={<ResetPassword />} />
       <Route element={<RequireAuth />}>
         <Route element={<MainLayout />}>
           <Route index element={<Home />} />

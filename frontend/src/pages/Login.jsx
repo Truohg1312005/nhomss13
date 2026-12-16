@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { Alert, Button, Form, Input, Typography } from "antd";
-import { BulbOutlined, LockOutlined, MoonOutlined, UserOutlined } from "@ant-design/icons";
+import { BulbOutlined, LockOutlined, MoonOutlined, SafetyOutlined, UserOutlined } from "@ant-design/icons";
 import { useThemeMode } from "../themeMode.jsx";
-import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { errorMessage } from "../api.js";
 
 export default function Login() {
-  const { user, login } = useAuth();
+  const { user, login, login2fa } = useAuth();
   const { dark, toggle } = useThemeMode();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [challenge, setChallenge] = useState(null);
+  const [useBackup, setUseBackup] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
 
@@ -20,10 +22,17 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await login(values.username, values.password);
+      if (challenge) {
+        await login2fa(challenge, values.code);
+        navigate("/", { replace: true });
+        return;
+      }
+      const res = await login(values.username, values.password);
+      if (res.challengeToken) { setChallenge(res.challengeToken); return; }
       navigate("/", { replace: true });
     } catch (err) {
       setError(errorMessage(err));
+      if (challenge && err?.response?.status === 401 && /hết hạn.*đăng nhập lại|phiên/i.test(errorMessage(err))) setChallenge(null);
     } finally {
       setLoading(false);
     }
@@ -60,6 +69,22 @@ export default function Login() {
           )}
           {error && <Alert type="error" showIcon style={{ marginBottom: 16 }} message={error} />}
 
+          {challenge ? (
+            <Form layout="vertical" onFinish={onFinish} autoComplete="off" size="large">
+              <Alert type="info" showIcon style={{ marginBottom: 16 }}
+                message={useBackup ? "Nhập một mã dự phòng (dạng XXXX-XXXX), mỗi mã chỉ dùng được một lần" : "Mở ứng dụng xác thực trên điện thoại và nhập mã gồm 6 số"} />
+              <Form.Item label={useBackup ? "Mã dự phòng" : "Mã xác thực"} name="code"
+                rules={[{ required: true, message: "Vui lòng nhập mã" }]}>
+                <Input autoFocus maxLength={useBackup ? 9 : 6} inputMode={useBackup ? "text" : "numeric"}
+                  placeholder={useBackup ? "XXXX-XXXX" : "000000"} prefix={<SafetyOutlined />} />
+              </Form.Item>
+              <Button type="primary" htmlType="submit" block loading={loading}>Xác nhận</Button>
+              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12 }}>
+                <a onClick={() => { setUseBackup(!useBackup); setError(""); }}>{useBackup ? "Dùng mã từ ứng dụng" : "Dùng mã dự phòng"}</a>
+                <a onClick={() => { setChallenge(null); setError(""); setUseBackup(false); }}>Quay lại</a>
+              </div>
+            </Form>
+          ) : (
           <Form layout="vertical" onFinish={onFinish} autoComplete="off" size="large">
             <Form.Item label="Tên đăng nhập" name="username"
               rules={[{ required: true, message: "Vui lòng nhập tên đăng nhập" }]}>
@@ -73,9 +98,10 @@ export default function Login() {
               Đăng nhập
             </Button>
           </Form>
+          )}
 
           <Typography.Paragraph type="secondary" style={{ marginTop: 16, marginBottom: 0, textAlign: "center" }}>
-            Quên mật khẩu? Vui lòng liên hệ quản trị để được cấp lại mật khẩu.
+            <Link to="/quen-mat-khau">Quên mật khẩu?</Link>
           </Typography.Paragraph>
         </div>
       </div>

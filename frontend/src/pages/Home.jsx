@@ -88,6 +88,11 @@ export default function Home() {
 
       {error && <Alert type="error" showIcon message={error} />}
 
+      {canApprove && d?.pendingOvertime > 0 && (
+        <Alert type="info" showIcon style={{ marginBottom: 16 }}
+          message={`Có ${d.pendingOvertime} đăng ký làm thêm giờ đang chờ bạn duyệt`}
+          action={<a onClick={() => navigate("/duyet-lam-them")}>Xem ngay</a>} />
+      )}
       {canApprove && d?.pendingOld > 0 && (
         <Alert type="warning" showIcon
           message={`Có ${d.pendingOld} đơn đã chờ bạn duyệt quá 2 ngày`}

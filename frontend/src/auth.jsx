@@ -15,6 +15,13 @@ export function AuthProvider({ children }) {
 
   const login = async (username, password) => {
     const { data } = await api.post("/api/auth/login", { username, password });
+    if (data.requiresTwoFactor) return { challengeToken: data.challengeToken };
+    apply(data);
+    return { user: data.user };
+  };
+
+  const login2fa = async (challengeToken, code) => {
+    const { data } = await api.post("/api/auth/login-2fa", { challengeToken, code });
     apply(data);
     return data.user;
   };
@@ -25,7 +32,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user: auth?.user ?? null, login, logout, apply }}>
+    <AuthContext.Provider value={{ user: auth?.user ?? null, login, login2fa, logout, apply }}>
       {children}
     </AuthContext.Provider>
   );
