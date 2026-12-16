@@ -1,6 +1,7 @@
-import { Avatar, Button, Dropdown, Layout, Menu, Space, Tag, Typography } from "antd";
-import { BulbOutlined, LockOutlined, LogoutOutlined, MoonOutlined, UserOutlined } from "@ant-design/icons";
-import { useEffect } from "react";
+import { Avatar, Button, Dropdown, Input, Layout, Menu, Space, Tag, Typography } from "antd";
+import { BulbOutlined, LockOutlined, LogoutOutlined, MenuOutlined, MoonOutlined, SearchOutlined, UserOutlined } from "@ant-design/icons";
+import { useEffect, useState } from "react";
+import Logo from "./Logo.jsx";
 import { attachRipple } from "../ripple.js";
 import { useThemeMode } from "../themeMode.jsx";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -24,13 +25,25 @@ export default function MainLayout() {
   const locked = user.mustChangePassword; // đang buộc đổi mật khẩu: ẩn menu
 
   const allowed = MENU.filter((m) => m.roles.includes(user.role));
+  const [q, setQ] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobile, setMobile] = useState(false);
   const toItem = (m) => ({ key: m.path, icon: m.icon, label: m.label });
-  const items = GROUPS
-    .map((g) => ({
-      type: "group", label: g.title,
-      children: allowed.filter((m) => g.paths.includes(m.path)).map(toItem),
-    }))
-    .filter((g) => g.children.length > 0);
+  const norm = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const groupOf = (path) => GROUPS.find((g) => g.paths.includes(path))?.title;
+  const [open, setOpen] = useState(() => [groupOf(location.pathname) ?? "Cá nhân"]);
+  useEffect(() => {
+    const g = groupOf(location.pathname);
+    if (g) setOpen((o) => (o.includes(g) ? o : [...o, g]));
+    if (mobile) setCollapsed(true);
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Có từ khóa: danh sách phẳng các mục khớp; không có: nhóm có thể gấp lại
+  const items = q.trim()
+    ? allowed.filter((m) => norm(m.label).includes(norm(q.trim()))).map(toItem)
+    : GROUPS
+        .map((g) => ({ key: g.title, label: g.title, children: allowed.filter((m) => g.paths.includes(m.path)).map(toItem) }))
+        .filter((g) => g.children.length > 0);
 
   const current = MENU.find((m) => m.path === location.pathname);
   const pageTitle = current?.label ?? (location.pathname.startsWith("/don/") ? "Chi tiết đơn nghỉ" : "");
@@ -58,24 +71,36 @@ export default function MainLayout() {
   return (
     <Layout style={{ minHeight: "100vh" }}>
       {!locked && (
-        <Sider width={256} theme="dark" breakpoint="lg" collapsedWidth={0}
+        <>
+        {mobile && !collapsed && <div className="sider-mask" onClick={() => setCollapsed(true)} />}
+        <Sider className="app-sider" width={256} theme="dark" breakpoint="lg" collapsedWidth={0} trigger={null}
+          collapsed={collapsed} onBreakpoint={(b) => { setMobile(b); setCollapsed(b); }}
           style={{ position: "sticky", top: 0, height: "100vh", overflow: "auto" }}>
           <div className="app-sider-logo">
-            <div className="mark">HR</div>
+            <Logo size={36} />
             <div>
               <div className="name">HRLMS</div>
               <div className="sub">Nhân sự và nghỉ phép</div>
             </div>
           </div>
+          <div style={{ padding: "0 12px 8px" }}>
+            <Input allowClear size="middle" prefix={<SearchOutlined />} placeholder="Tìm chức năng" value={q}
+              onChange={(e) => setQ(e.target.value)} className="menu-search" />
+          </div>
           <Menu theme="dark" mode="inline" selectedKeys={[location.pathname]} items={items}
-            onClick={({ key }) => navigate(key)} style={{ borderInlineEnd: 0 }} />
+            inlineCollapsed={false} openKeys={q.trim() ? [] : open} onOpenChange={setOpen}
+            onClick={({ key }) => { navigate(key); setQ(""); }} style={{ borderInlineEnd: 0 }} />
         </Sider>
+        </>
       )}
       <Layout>
         <Header style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
           borderBottom: "1px solid var(--line)", position: "sticky", top: 0, zIndex: 10,
           height: 64, lineHeight: "normal" }}>
-          <span className="page-title">{pageTitle || "Hệ thống quản lý nhân sự và nghỉ phép"}</span>
+          <Space size={8}>
+            {!locked && mobile && <Button type="text" shape="circle" aria-label="Mở menu" icon={<MenuOutlined />} onClick={() => setCollapsed(!collapsed)} />}
+            <span className="page-title">{pageTitle || "Hệ thống quản lý nhân sự và nghỉ phép"}</span>
+          </Space>
           <Space size={8}>
           <Button type="text" shape="circle" onClick={toggle} aria-label="Đổi chế độ sáng tối"
             title={dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}

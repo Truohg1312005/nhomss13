@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Alert, Button, Form, Input, Typography } from "antd";
 import { BulbOutlined, LockOutlined, MoonOutlined, SafetyOutlined, UserOutlined } from "@ant-design/icons";
+import Logo from "../components/Logo.jsx";
 import { useThemeMode } from "../themeMode.jsx";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
@@ -44,7 +45,7 @@ export default function Login() {
         icon={dark ? <BulbOutlined /> : <MoonOutlined />} />
       <div className="login-hero">
         <div style={{ display: "flex", alignItems: "center", gap: 12, fontWeight: 700, fontSize: 20 }}>
-          <span style={{ width: 40, height: 40, borderRadius: 10, background: "#1456a0", display: "grid", placeItems: "center" }}>HR</span>
+          <Logo size={44} />
           HRLMS
         </div>
         <div>

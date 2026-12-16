@@ -7,6 +7,7 @@ import { api, errorMessage } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import { ROLE_LABEL } from "../menu.jsx";
 import { REQ_STATUS, SESSION_LABEL } from "../labels.js";
+import TodayPunch from "../components/TodayPunch.jsx";
 
 const COLORS = ["#1456a0", "#2e8b57", "#d98a00", "#8250c4", "#c9372c", "#0d9488"];
 const DAYS = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
@@ -64,6 +65,13 @@ export default function Home() {
 
   const fmt = (x) => dayjs(x).format("DD/MM/YYYY");
   const dayLabel = (x) => `${DAYS[dayjs(x).day()]}, ${dayjs(x).format("DD/MM")}`;
+  const greet = (() => { const h = dayjs().hour(); return h < 11 ? "Chào buổi sáng" : h < 14 ? "Chào buổi trưa" : h < 18 ? "Chào buổi chiều" : "Chào buổi tối"; })();
+  const todos = d ? [
+    canApprove && d.pending > 0 && { text: `${d.pending} đơn nghỉ đang chờ bạn duyệt`, to: "/don-cho-duyet", tone: d.pendingOld > 0 ? "red" : "gold" },
+    canApprove && d.pendingOvertime > 0 && { text: `${d.pendingOvertime} đăng ký làm thêm giờ chờ duyệt`, to: "/duyet-lam-them", tone: "gold" },
+    d.recent.some((r) => r.status === "PENDING_L1" || r.status === "PENDING_L2") && { text: `${d.recent.filter((r) => r.status === "PENDING_L1" || r.status === "PENDING_L2").length} đơn của bạn đang chờ duyệt`, to: "/don-cua-toi", tone: "blue" },
+    d.unread > 0 && { text: `${d.unread} thông báo chưa đọc`, to: "/thong-bao", tone: "blue" },
+  ].filter(Boolean) : [];
   const holidayIn = d?.nextHoliday ? dayjs(d.nextHoliday.date).diff(dayjs(d.today), "day") : null;
 
   return (
@@ -72,7 +80,7 @@ export default function Home() {
         <Space align="center" size={16}>
           <Avatar size={52} style={{ background: "#1456a0", fontWeight: 600 }}>{user.fullName.trim().split(" ").pop()[0]}</Avatar>
           <div>
-            <Typography.Title level={4} style={{ margin: 0 }}>Xin chào, {user.fullName}</Typography.Title>
+            <Typography.Title level={4} style={{ margin: 0 }}>{greet}, {user.fullName}</Typography.Title>
             <Typography.Text type="secondary">
               {ROLE_LABEL[user.role] ?? user.role} · Hôm nay {DAYS[dayjs().day()]}, {dayjs().format("DD/MM/YYYY")}
             </Typography.Text>
@@ -89,16 +97,28 @@ export default function Home() {
 
       {error && <Alert type="error" showIcon message={error} />}
 
-      {canApprove && d?.pendingOvertime > 0 && (
-        <Alert type="info" showIcon style={{ marginBottom: 16 }}
-          message={`Có ${d.pendingOvertime} đăng ký làm thêm giờ đang chờ bạn duyệt`}
-          action={<a onClick={() => navigate("/duyet-lam-them")}>Xem ngay</a>} />
-      )}
-      {canApprove && d?.pendingOld > 0 && (
-        <Alert type="warning" showIcon
-          message={`Có ${d.pendingOld} đơn đã chờ bạn duyệt quá 2 ngày`}
-          action={<Button size="small" type="primary" onClick={() => navigate("/don-cho-duyet")}>Duyệt ngay</Button>} />
-      )}
+      <Row gutter={[16, 16]}>
+        <Col xs={24} md={10}>
+          <Card title="Chấm công hôm nay" style={{ height: "100%" }} extra={<a onClick={() => navigate("/cham-cong-cua-toi")}>Bảng công</a>}>
+            <TodayPunch />
+          </Card>
+        </Col>
+        <Col xs={24} md={14}>
+          <Card title="Việc cần làm" style={{ height: "100%" }}>
+            {!d ? <Skeleton active paragraph={{ rows: 2 }} /> : todos.length === 0 ? (
+              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Bạn không có việc nào đang chờ" />
+            ) : (
+              <div className="todo-list">
+                {todos.map((t) => (
+                  <a key={t.to + t.text} className={`todo-item ${t.tone}`} onClick={() => navigate(t.to)}>
+                    <span>{t.text}</span><span aria-hidden>›</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </Card>
+        </Col>
+      </Row>
 
       {!d && !error ? (
         <Card><Skeleton active paragraph={{ rows: 6 }} /></Card>

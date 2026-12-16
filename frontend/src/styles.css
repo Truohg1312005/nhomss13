@@ -22,7 +22,6 @@ a.danger-link { color: var(--danger); }
 
 /* Khung trang */
 .app-sider-logo { display: flex; align-items: center; gap: 10px; padding: 18px 20px 14px; color: #fff; }
-.app-sider-logo .mark { width: 34px; height: 34px; border-radius: 9px; background: #1456a0; display: grid; place-items: center; font-weight: 700; letter-spacing: .5px; }
 .app-sider-logo .name { font-weight: 700; font-size: 17px; line-height: 1.1; }
 .app-sider-logo .sub { font-size: 11px; opacity: .6; font-weight: 400; }
 .page-title { font-size: 18px; font-weight: 600; color: var(--heading); }
@@ -141,3 +140,32 @@ a:active { opacity: .6; }
 }
 
 .row-off td { opacity: 0.55; }
+
+/* Menu: ô tìm nhanh, nhóm gấp được */
+.menu-search.ant-input-affix-wrapper { background: rgba(255,255,255,.08); border-color: transparent; color: #fff; }
+.menu-search input { background: transparent !important; color: #fff; }
+.menu-search input::placeholder { color: rgba(255,255,255,.45); }
+.menu-search .anticon { color: rgba(255,255,255,.55); }
+.ant-menu-dark .ant-menu-submenu-title { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; opacity: .85; }
+.ant-menu-dark.ant-menu-inline .ant-menu-sub.ant-menu-inline { background: transparent; }
+
+/* Việc cần làm ở trang chủ */
+.todo-list { display: flex; flex-direction: column; gap: 8px; }
+.todo-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); border-left-width: 4px; background: var(--bg-soft-2); color: var(--heading); cursor: pointer; }
+.todo-item:hover { background: var(--bg-soft); }
+.todo-item.red { border-left-color: #cf1322; }
+.todo-item.gold { border-left-color: #d98a00; }
+.todo-item.blue { border-left-color: #1456a0; }
+
+/* Điện thoại: menu trượt ra đè lên nội dung */
+.sider-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; }
+@media (max-width: 991px) {
+  .app-sider { position: fixed !important; z-index: 1000; left: 0; top: 0; }
+}
+@media (max-width: 576px) {
+  .ant-modal { max-width: calc(100vw - 16px) !important; margin: 8px auto !important; }
+  .ant-statistic-content { font-size: 22px; }
+  .ant-card-head { padding: 0 14px !important; }
+  .ant-card-body { padding: 12px !important; }
+  .ant-drawer-content-wrapper { max-width: 100vw; }
+}
