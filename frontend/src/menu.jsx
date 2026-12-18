@@ -2,7 +2,7 @@ import {
   HomeOutlined, FormOutlined, FileTextOutlined, UserOutlined, CalendarOutlined,
   BellOutlined, LockOutlined, CheckSquareOutlined, BarChartOutlined, TeamOutlined,
   IdcardOutlined, ApartmentOutlined, ProfileOutlined, GiftOutlined, SettingOutlined,
-  ClockCircleOutlined, UnorderedListOutlined, HistoryOutlined, SafetyOutlined, FieldTimeOutlined, ScheduleOutlined, TableOutlined,
+  ClockCircleOutlined, UnorderedListOutlined, HistoryOutlined, SafetyOutlined, FieldTimeOutlined, ScheduleOutlined, TableOutlined, CheckCircleOutlined,
 } from "@ant-design/icons";
 
 const ALL = ["EMPLOYEE", "MANAGER", "ADMIN"];
@@ -22,6 +22,7 @@ export const MENU = [
   { path: "/lam-them", label: "Làm thêm giờ", icon: <FieldTimeOutlined />, roles: ALL },
   { path: "/bao-mat", label: "Bảo mật tài khoản", icon: <SafetyOutlined />, roles: ALL },
   { path: "/don-cho-duyet", label: "Đơn chờ duyệt", icon: <CheckSquareOutlined />, roles: MGR },
+  { path: "/diem-danh", label: "Điểm danh nhân viên", icon: <CheckCircleOutlined />, roles: MGR },
   { path: "/tong-hop-cong", label: "Tổng hợp công tháng", icon: <TableOutlined />, roles: MGR },
   { path: "/duyet-lam-them", label: "Duyệt làm thêm giờ", icon: <CheckSquareOutlined />, roles: MGR },
   { path: "/tat-ca-don", label: "Tất cả đơn nghỉ", icon: <UnorderedListOutlined />, roles: MGR },
