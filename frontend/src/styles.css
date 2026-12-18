@@ -3,13 +3,16 @@
   --bg-page: #f3f5f9; --bg-card: #ffffff; --bg-soft: #eef2f8; --bg-soft-2: #fafafa;
   --line: #e6ebf3; --line-soft: #eef1f6; --heading: #0b2a4a; --muted: #64748b;
   --unread: #e6f4ff; --holiday: #fff7e6; --danger: #ff4d4f;
+  --bg-pattern: radial-gradient(rgba(20,86,160,.16) 1.2px, transparent 1.3px), linear-gradient(135deg, #f3f7fd 0%, #e6eefa 100%);
 }
 [data-theme="dark"] {
   --bg-page: #0b1220; --bg-card: #141d31; --bg-soft: #1b2740; --bg-soft-2: #18233b;
   --line: #26334d; --line-soft: #202c45; --heading: #e5edf9; --muted: #94a3b8;
   --unread: #16294a; --holiday: #3a2c10; --danger: #ff7875;
+  --bg-pattern: radial-gradient(rgba(120,170,255,.12) 1.2px, transparent 1.3px), linear-gradient(135deg, #0b1220 0%, #0f1a33 100%);
 }
-body { background: var(--bg-page); }
+body { background-color: var(--bg-page); background-image: var(--bg-pattern); background-size: 22px 22px, 100% 100%; background-attachment: fixed; }
+.ant-layout { background: transparent !important; }
 .ant-card { border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 .ant-card-head { border-bottom: 1px solid var(--line-soft) !important; }
 .ant-card-head-title { font-weight: 600; color: var(--heading); }
