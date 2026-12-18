@@ -8,7 +8,7 @@ import App from "./App.jsx";
 import { AuthProvider } from "./auth.jsx";
 import { ThemeModeProvider } from "./themeMode.jsx";
 
-// Thông báo nổi (toast): góc phải trên, tối đa 3 cái, tự tắt sau 3 giây
+// Thông báo nổi (toast): góc phải trên, tối đa 3 cái, tự tắt sau 3 giây (không nhận chuột để không bị giữ lại khi con trỏ đang ở đó)
 message.config({ top: 76, duration: 3, maxCount: 3 });
 
 ReactDOM.createRoot(document.getElementById("root")).render(

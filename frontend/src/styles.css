@@ -180,7 +180,7 @@ a:active { opacity: .6; }
 .ant-message .ant-message-notice-wrapper { animation: toastIn .4s cubic-bezier(.22, .8, .3, 1) both; }
 .ant-message .ant-message-notice-wrapper.ant-message-move-up-leave { animation: toastOut .25s ease both; }
 .ant-message .ant-message-notice-content {
-  --toast: #1456a0; position: relative; overflow: hidden; pointer-events: auto; text-align: left;
+  --toast: #1456a0; position: relative; overflow: hidden; pointer-events: none; text-align: left;
   min-width: 260px; max-width: min(420px, calc(100vw - 32px)); padding: 12px 18px 14px 16px;
   background: var(--bg-card); color: var(--heading); border: 1px solid var(--line); border-left: 4px solid var(--toast);
   border-radius: 10px; box-shadow: 0 10px 28px rgba(16, 24, 40, .18);
@@ -189,7 +189,6 @@ a:active { opacity: .6; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--toast);
   transform-origin: left; animation: toastTimer 3s linear forwards; opacity: .55;
 }
-.ant-message .ant-message-notice-content:hover::after { animation-play-state: paused; }
 .ant-message .ant-message-success { --toast: #2e8b57; }
 .ant-message .ant-message-error { --toast: #c9372c; }
 .ant-message .ant-message-warning { --toast: #d98a00; }
@@ -198,5 +197,10 @@ a:active { opacity: .6; }
 .ant-message .ant-message-custom-content > span:last-child { line-height: 1.45; }
 @media (max-width: 576px) { .ant-message { right: 8px !important; left: 8px !important; inset-inline-start: 8px !important; width: auto !important; } .ant-message .ant-message-notice { text-align: center; } }
 @media (prefers-reduced-motion: reduce) {
-  .ant-message .ant-message-notice-wrapper, .ant-message .ant-message-notice-content::after, .ant-message .ant-message-custom-content > .anticon { animation: none !important; }
+  /* Không được tắt hẳn animation của khung toast: antd chờ sự kiện kết thúc animation mới gỡ toast khỏi trang, nên chỉ rút ngắn còn 0,15 giây (đủ để sự kiện kết thúc luôn được phát) */
+  .ant-message .ant-message-notice-wrapper { animation-duration: .15s !important; animation-delay: 0s !important; }
+  .ant-message .ant-message-notice-content::after, .ant-message .ant-message-custom-content > .anticon { animation: none !important; }
 }
+
+/* Toast không bao giờ nhận chuột (antd tạm dừng đếm giờ khi chuột nằm trên toast) */
+.ant-message, .ant-message * { pointer-events: none !important; }
