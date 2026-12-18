@@ -4,6 +4,17 @@ import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
 import { api } from "../api.js";
 
+// Đích chuyển đến theo nội dung thông báo (nhãn nút, đường dẫn)
+function target(n) {
+  const c = n.content || "";
+  if (/yêu cầu cấp lại mật khẩu/i.test(c)) return ["Cấp mật khẩu tạm", "/tai-khoan"];
+  if (/^Có đăng ký làm thêm/.test(c)) return ["Duyệt làm thêm giờ", "/duyet-lam-them"];
+  if (/^Đăng ký làm thêm/.test(c)) return ["Xem làm thêm giờ", "/lam-them"];
+  if (n.requestId && /đang chờ bạn duyệt/.test(c)) return ["Duyệt đơn", `/don/${n.requestId}`];
+  if (n.requestId) return ["Xem đơn", `/don/${n.requestId}`];
+  return null;
+}
+
 export default function Notifications() {
   const navigate = useNavigate();
   const [data, setData] = useState({ total: 0, items: [] });
@@ -54,7 +65,7 @@ export default function Notifications() {
         renderItem={(n) => (
           <List.Item className={n.isRead ? undefined : "unread-item"} style={{ paddingInline: 12 }}
             actions={[
-              n.requestId && <a key="v" onClick={async () => { if (!n.isRead) await markRead(n); navigate(`/don/${n.requestId}`); }}>Xem đơn</a>,
+              target(n) && <Button key="v" type="primary" ghost size="small" onClick={async () => { const t = target(n); if (!n.isRead) await markRead(n); navigate(t[1]); }}>{target(n)[0]}</Button>,
               !n.isRead && <a key="r" onClick={() => markRead(n)}>Đánh dấu đã đọc</a>,
             ].filter(Boolean)}>
             <List.Item.Meta
